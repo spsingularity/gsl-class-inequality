@@ -1,0 +1,32 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.fdb_latexmk
+*.fls
+*.Notes.bib
+*Notes.bib
+paper/*.pdf
+!paper/Fig[0-9].pdf
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv-check/
+venv/
+
+# Scratch
+*.tmp
+.DS_Store
+
+# Submission packages
+GRG_submission_*.zip
+
+# submission packages: assembled artifacts, not sources
+submission_EPJC/
+submission_EPJC.zip

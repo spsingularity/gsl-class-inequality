@@ -1,0 +1,39 @@
+# Provenance of the vendored DESI DR2 chain extracts
+# source: https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa
+# each dataset: DESI DR2 BAO + <SN> + Planck2018 lowl TT/EE +
+#   NPIPE CamSpec TTTEEE + ACT-DR6 lensing, flat w0waCDM (Cobaya)
+# all 4 chains concatenated, no additional burn-in discarded
+# columns: weight w wa omegam
+
+PantheonPlus (pantheonplus): 100918 samples, ESS = 61235
+  weighted means vs official .margestats:
+    w0     -0.8380  (official -0.8380, diff +0.0000)
+    wa     -0.6177  (official -0.6200, diff +0.0023)
+    Om     0.3114   (official 0.3114,  diff -0.0000)
+  chain.1.txt   25208 samples  sha256 db81d299d59051ae5e1e8f67952320e08a1644a4a1f8d19267705aee32798877
+  chain.2.txt   25280 samples  sha256 442390266f6a3bfe88e9c7cd8e29d1e7cff47fc8582f3a3af80a6b40b9f83939
+  chain.3.txt   24847 samples  sha256 1c92edf523df34784633f6852f7564f3d953203ae939d5d2e8cd4c3fd6f580ae
+  chain.4.txt   25583 samples  sha256 b17dc02689c3a30dd34a96d91ac35180006f17d10b82331396ef55ce999594af
+  vendored extract sha256 c42cb0b42f6c449886431adf15d65f802df5c0d65d941ea8bc435ebdcf84c278
+
+DESY5 (desy5sn): 61168 samples, ESS = 37164
+  weighted means vs official .margestats:
+    w0     -0.7523  (official -0.7520, diff -0.0003)
+    wa     -0.8613  (official -0.8600, diff -0.0013)
+    Om     0.3190   (official 0.3191,  diff -0.0001)
+  chain.1.txt   15249 samples  sha256 8c783ebf283a205b7f569ce36a6694a32646ced5e28fd3b4683742733f6165e0
+  chain.2.txt   15360 samples  sha256 cd4f2ff3a66aa92aceecd47c8452520c2de09d887f231fc0df033cd68597a886
+  chain.3.txt   15341 samples  sha256 f7f8dbf28ff23d371e0b987b938d321adb920f1a09e97f746b3c0bb2d6247a01
+  chain.4.txt   15218 samples  sha256 4a3607867d34890832f431c4d61947e5572a72ff1a407141f4b8cb8d3d7ec769
+  vendored extract sha256 f6a38ddac6f617ea912eef64dbce7027f4c6c5cf9ad6bc2ddace61e65333e295
+
+Union3 (union3): 108724 samples, ESS = 65765
+  weighted means vs official .margestats:
+    w0     -0.6657  (official -0.6670, diff +0.0013)
+    wa     -1.0892  (official -1.0900, diff +0.0008)
+    Om     0.3276   (official 0.3275,  diff +0.0001)
+  chain.1.txt   27142 samples  sha256 f95d091203f615e1654ea9f4fea332db08fa66c59a5fe188b4915e67e1d73b11
+  chain.2.txt   27576 samples  sha256 23aac58326257d207b8ee3699d21ed908e46238e42041d8c2ccf12fd85c8b839
+  chain.3.txt   26560 samples  sha256 9e0998c5685e7552b94fd45e985dd137604f34692bebbc6fb922a1588669ab6a
+  chain.4.txt   27446 samples  sha256 7710ababc2ab0c7fb5f3f67c8b790409703bce18707a2f99a1cd3fea531b4c20
+  vendored extract sha256 5df640096a6e20b3be7f4b059f63c2572f1b1dabc27021bd88ca368e68ea20a3

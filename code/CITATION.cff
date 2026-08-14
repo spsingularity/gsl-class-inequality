@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below, together with the accompanying paper."
+title: "Symbolic verification and margin analysis for the GSL class inequality for entropic dark energy"
+authors:
+  - family-names: Pandev
+    given-names: Stilian
+    email: stilianpandev@gmail.com
+    orcid: "https://orcid.org/0009-0005-8153-071X"
+version: 1.1.0
+date-released: 2026-08-14
+license: MIT
+doi: 10.5281/zenodo.21819438
+repository-code: "https://github.com/spsingularity/gsl-class-inequality"
+keywords:
+  - dark energy
+  - generalized second law
+  - horizon thermodynamics
+  - entropic gravity
+  - DESI
+  - cosmological parameters
+abstract: >-
+  Symbolic (SymPy) verification of the generalized-second-law inequalities
+  constraining the entropic dark-energy class, and the posterior-weighted
+  margin analysis against the official DESI DR2 w0waCDM chains, for "The
+  Generalized Second Law as a Class Inequality for Entropic Dark Energy"
+  (Pandev 2026). Includes the pre-registered kill condition and the
+  kill-region figure.

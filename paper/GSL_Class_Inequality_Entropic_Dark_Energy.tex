@@ -1,0 +1,927 @@
+\documentclass[aps,twocolumn,superscriptaddress,nofootinbib,showkeys]{revtex4-2}
+\usepackage{amsmath,amssymb,amsthm,graphicx,hyperref,xcolor}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\rA}{\tilde{r}_A}
+\newcommand{\rAdot}{\dot{\tilde r}_A}
+\newcommand{\weff}{w_{\rm eff}}
+\newcommand{\wde}{w_{\rm de}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{assumption}{Assumption}
+\newtheorem{proposition}{Proposition}
+
+\begin{document}
+
+\title{The Generalized Second Law as a Class Inequality for Entropic Dark Energy}
+
+\author{Stilian Pandev}
+\affiliation{Independent Researcher, Santa Clara, California 95050, USA\\ORCID: 0009-0005-8153-071X}
+
+\date{\today}
+
+\begin{abstract}
+Entropic dark energy attributes cosmic acceleration to apparent-horizon thermodynamics rather
+than to a bulk fluid; we ask what the generalized second law requires of the class as a whole,
+independently of any model's parameters. The law proves empty on
+the standard configuration: for Bekenstein--Hawking entropy and a single total fluid the entropy
+production is a perfect square in $1+w_{\rm eff}$, under both common temperature prescriptions and
+for arbitrary spatial curvature, so tests at this level carry no information about the equation of
+state. Two by-products: a result depends on the horizon temperature precisely when its
+derivation passes through the bulk Gibbs sector; and the
+signed Kodama convention is excluded outright, violating the second law throughout matter
+domination. The degeneracy breaks when dark energy is the horizon term itself and carries no
+separate bulk entropy. Across the published apparent-horizon analyses we surveyed, read in their
+arXiv sources, every one instead gives dark energy a bulk entropy of its own and so returns a
+perfect square: the split ledger is the one bookkeeping in this family that has not been examined.
+Assuming only that the bulk contribution is negligible gives
+$w_{\rm de}\ge-1/f_{\rm de}$; adding the Gibbs sector sharpens this
+to $w_{\rm de}\ge-1.133$ at $\Omega_m=0.3$, for arbitrary curvature, the Hayward--Kodama
+branch being stricter still. Phantom behavior is therefore transient: the dark-energy density can
+grow by under $20\%$ over the entire future, and total phantom expansion is confined
+to under $10^{-17}$ $e$-folds. Against the
+DESI~DR2 chains the margin above the bound exceeds $+0.19$ at $95\%$
+credibility, and the quintom trajectory the data prefer is the shape the bound permits.
+We pre-register the falsification condition: a robust determination of
+$w_{\rm de}(z\lesssim0.2)$ below the bound excludes the entire class.
+\end{abstract}
+
+\keywords{generalized second law; entropic dark energy; apparent horizon thermodynamics;
+holographic dark energy; phantom equation of state; DESI DR2}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Most confrontations between dark energy theory and data are model fits: a parameterization is
+chosen, a likelihood is maximized, and a preference is reported. A different and older strategy is
+to derive an \emph{inequality} that an entire class of theories must satisfy on pain of internal
+inconsistency, and then ask whether the data respect it. Bell's inequality, the Etherington
+distance-duality relation, and the Maldacena single-field consistency relation are all of this
+type: they are not fits but class falsifiers, and a single robust violation excludes every member of
+the class at once, independently of parameter values.
+
+This paper carries out that program for entropic dark energy --- the family of models in which
+cosmic acceleration is sourced not by a bulk fluid but by the thermodynamics of the cosmological
+apparent horizon \cite{Padmanabhan:2012ik,Easson:2010av,Koivisto:2010tb,Sheykhi:2009zv},
+and whose background phenomenology has been constrained and criticized in its own right
+\cite{Basilakos:2012ra}. The framework these models draw on is older and broader: the
+thermodynamic reading of the gravitational field equations themselves
+\cite{Jacobson:1995ab,Verlinde:2010hp}, and the recovery of the Friedmann equations from the first
+law at the apparent horizon \cite{Cai:2005ra,Akbar:2006kj}. Neither of those lines is itself a
+dark-energy model, and we do not treat them as members of the class. The inequality we impose is the generalized second
+law: the sum of horizon and bulk entropy must not decrease, a requirement whose application to
+cosmological horizons dates to Ref.~\cite{Davies:1987ti}. The class is closely related to
+holographic dark energy, where the no-go for a simple UV/IR cutoff \cite{Hsu:2004ri} and its
+evasion by a horizon-scale cutoff \cite{Li:2004rb} set the pattern that the entropic models
+generalize.
+
+The first result is a negative one, and it reframes a substantial literature. For the baseline
+choice --- Bekenstein--Hawking horizon entropy and a single total fluid --- the GSL is satisfied
+\emph{identically}, as a perfect square in $(1+\weff)$. It is therefore not a test at all: it
+carries no information about $w$, phantom or otherwise. We call this the degeneracy lemma
+(Sec.~\ref{sec:T1}), and state it as a lemma rather than a theorem because its mathematical
+content is known; what is new is the reading. Every discriminating statement must come from a departure from those two
+premises, and the remainder of the paper is organized around which departures constrain, and how
+strongly.
+
+The departure that matters physically is the one entropic dark energy already makes. If dark
+energy \emph{is} the horizon term, it does not carry an independent bulk entropy, and the
+cancellation that produced the perfect square fails. What remains is a genuine, zero-parameter
+phantom bound (Sec.~\ref{sec:T3}). It forbids not merely asymptotic phantom but any Big Rip, and
+in a quantitative form: the dark-energy density can grow by less than $20\%$ over the entire
+future. We confront it with DESI~DR2 in Sec.~\ref{sec:data}, together with a kill condition
+registered against DR3.
+
+\section{Setup and conventions}\label{sec:setup}
+FLRW with apparent horizon $\rA=(H^2+k_s/a^2)^{-1/2}$; units $G=c=\hbar=k_B=1$ retained
+symbolically as $G$; $N=\ln a$; $'=d/dN$. Horizon entropy baseline $S_h=\pi\rA^2/G$.
+Bulk sector via the Gibbs relation at the horizon, $T\,dS=dE+p\,dV$, with $E=\rho V$ the matter
+energy inside the horizon and $V=\tfrac{4\pi}{3}\rA^3$ \cite{Akbar:2006kj,Wang:2005pk}. (Ref.
+\cite{Cai:2005ra} works instead with the Misner--Sharp energy; the $E=\rho V$ form we use is that
+of Ref.~\cite{Akbar:2006kj}.)
+Temperature prescriptions: Gibbons--Hawking $T_{\rm GH}=1/2\pi\rA$; Hayward--Kodama
+$T_{\rm HK}=(1/2\pi\rA)\,(1-\rAdot/2H\rA)$ \cite{Hayward:1997jp}; signed Kodama
+$T_\kappa=\kappa/2\pi$ with $\kappa=(3\weff-1)H/4<0$ on the past inner trapping horizon
+(flat case shown).
+
+Since Theorems~\ref{thm:T2} and \ref{thm:T4} turn on the choice of horizon temperature, we set out
+its origin. In a spherically symmetric spacetime with areal radius $R$, the
+Kodama vector $K^a=\epsilon^{ab}\nabla_bR$ --- with $\epsilon_{ab}$ the volume form of the
+two-space normal to the spheres --- supplies a preferred time direction even when no timelike
+Killing vector exists, reducing to the Killing vector when one does. It is divergence-free, and
+the charge associated with the conserved current $G^{ab}K_b$ is the Misner--Sharp energy, which is
+what makes it the natural generator for horizon thermodynamics in a dynamical setting. The
+surface gravity attached to it, $\kappa=\tfrac12\Box R$ evaluated on the horizon, is what enters
+$T_{\rm HK}$ above \cite{Hayward:1997jp,Hayward:2008jq}.
+
+Hayward's classification then sorts trapping horizons along two independent axes: \emph{future}
+versus \emph{past}, by the sign of the expansion of the transverse null congruence, and
+\emph{outer} versus \emph{inner}, by the sign of its derivative across the horizon. Stationary
+black-hole horizons are future-outer; the FLRW apparent horizon in a decelerating universe,
+$\weff<1/3$, is past-inner, which is the case of interest here. The sign of $\kappa$ --- and hence
+whether the temperature is taken as $\kappa/2\pi$ or $|\kappa|/2\pi$ --- is fixed by which
+quadrant of that classification one occupies \cite{Binetruy:2014ela,Gutowski:2020fzb}. That the
+GSL independently selects the same sign package as the tunneling calculation is the content of
+Theorem~\ref{thm:T4}.
+
+\section{The degeneracy lemma}\label{sec:T1}
+\begin{lemma}[Baseline degeneracy]\label{lem:T1}
+For a unified total fluid $(\rho,p=\weff\rho)$ and $S_h=A/4G$, in FLRW with arbitrary $k_s$,
+\begin{equation}
+\dot S_{\rm tot}=\frac{9\pi}{2G}\,(1+\weff)^2\,H\rA^2\;\ge 0
+\end{equation}
+under $T_{\rm GH}$, and the same expression with coefficient $9/(1-3\weff)$ replacing $9/2$
+under $T_{\rm HK}$ (for $\weff<1/3$). The GSL is satisfied identically, with equality only at
+$\weff=-1$.
+\end{lemma}
+\noindent The mathematical content of Lemma~\ref{lem:T1} is known, though not in this generality
+and not, to our knowledge, read this way. The proportionality
+$\dot S_{\rm tot}\propto(1+q)^2$ at the apparent horizon, valid irrespective of the sign of the
+deceleration parameter $q$, is stated in Ref.~\cite{Praseetha:2014deq}. Perfect-square forms appear
+for particular models: Ref.~\cite{Sheykhi:2009zv} obtains one in the non-flat case using a
+Hayward--Kodama surface gravity, for an accounting the author notes holds regardless of the form of
+the dark energy, and Ref.~\cite{Karami:2009ns} obtains the closed non-flat expression
+$\dot S_{\rm tot}=(9\pi/2H)(1+\Omega_k+\Omega_\Lambda\omega_\Lambda)^2(1+\Omega_k)^{-3}\ge0$ for a
+specific agegraphic model at the Gibbons--Hawking temperature. That the first and second laws hold
+automatically on the apparent horizon is stated as general folklore in
+Ref.~\cite{Bhattacharya:2010zf}. The same degeneracy has since been reached independently, and
+from the opposite direction, by Ref.~\cite{Cruz:2026gsl}: seeking a thermodynamic criterion to
+select among generalized horizon entropies, that work finds that in exact equilibrium between
+horizon and fluid the entropy production is again a perfect square, so that the criterion returns
+only a bound on the entropy-area exponent and none on the equation of state. We read that
+outcome differently than those authors do --- they take the exponent bound to combine with their
+non-equilibrium result and fix the exponent, whereas on the present reading a law that constrains
+no equation of state has simply gone silent --- but the calculation is theirs and it is
+independent of ours. Our contribution is
+the unified statement --- both temperature prescriptions, arbitrary spatial curvature, one
+derivation --- and, more
+importantly, the \emph{reading}: this is a degeneracy, not a success.
+
+The frequently repeated claim that phantom equations of state violate the GSL is therefore false
+at this level. Conversely, a demonstration that some dark-energy model \emph{satisfies} the GSL
+under this accounting establishes nothing about that model, since every model passes. All discriminating information resides in departures from
+the premises of Lemma~\ref{lem:T1}.
+Proof in Appendix~\ref{app:proofs}; machine-checked per Appendix~\ref{app:sympy}.
+
+\section{Master inequality and the temperature fork}\label{sec:T2T4}
+\begin{theorem}[Master inequality]\label{thm:T2}
+For $S_h=(\pi\rA^2/G)(1+\varepsilon(N))$ and arbitrary $k_s$, the GSL reads, in units
+$\pi\rA^2H/G$,
+\begin{equation}
+C(\weff)\,(1+\weff)^2+3(1+\weff)\,\varepsilon+\varepsilon'\;\ge\;0,
+\end{equation}
+with $C=9/2$ (GH) or $C=9/(1-3\weff)$ (HK). The $\varepsilon$-dependent terms are identical in
+both prescriptions.
+\end{theorem}
+\noindent Curvature drops out because $\rAdot=\tfrac32H\rA(1+\weff)$ for any $k_s$, so the
+normalization $\pi\rA^2H/G$ absorbs it exactly; the flat statement in units $\pi/GH$ is the
+specialization $\rA=1/H$.
+\begin{corollary}[Crossing condition]\label{cor:crossing}
+At any crossing $\weff\to-1$, the GSL reduces to $\varepsilon'\ge0$, independent of the
+temperature prescription.
+\end{corollary}
+\noindent Corollary~\ref{cor:crossing} is the useful half of Theorem~\ref{thm:T2}: the temperature
+prescription --- the standard vulnerability of apparent-horizon thermodynamics --- drops out
+precisely where the GSL is most constraining, because the prescription-dependent term vanishes
+quadratically in $(1+\weff)$ while the $\varepsilon$ terms do not.
+
+The same structure appears if the deviation is additive rather than multiplicative, and in that
+case the cancellation is exact.
+
+\begin{lemma}[Additive structural entropy]\label{lem:gamma}
+For $S_h=\pi\rA^2/G+\Sigma_S$ with $\Sigma_S$ any additional entropy carried by the horizon, and
+arbitrary $k_s$, the cross terms cancel identically and
+\begin{equation}
+\dot S_{\rm tot}=\dot\Sigma_S+\frac{9\pi}{2G}\,(1+\weff)^2H\rA^2 .
+\label{eq:gamma}
+\end{equation}
+The GSL is therefore equivalent to $\dot\Sigma_S\ge-(9\pi/2G)(1+\weff)^2H\rA^2$, and any
+non-decreasing $\Sigma_S$ satisfies it globally.
+\end{lemma}
+\noindent Eq.~\eqref{eq:gamma} is worth contrasting with Theorem~\ref{thm:T2}. A multiplicative
+deviation $\varepsilon$ couples to the background through the $3(1+\weff)\varepsilon$ term; an
+additive one does not couple at all. Models whose extra horizon entropy grows monotonically ---
+for instance with structure formation --- therefore satisfy the unified-fluid GSL by construction,
+not by tuning. Like the $\varepsilon$ terms of Theorem~\ref{thm:T2}, $\dot\Sigma_S$ never passes
+through the bulk Gibbs sector, so Eq.~\eqref{eq:gamma} is independent of the temperature
+prescription (Sec.~\ref{sec:presc}).
+
+\begin{theorem}[The GSL selects the sign package]\label{thm:T4}
+Under $T_\kappa=\kappa/2\pi<0$ with the standard Gibbs relation and $S_h=A/4G$,
+\begin{equation}
+\dot S_{\rm tot}=\frac{3\pi(1+\weff)(1+9\weff)}{G\,(3\weff-1)\,H}\;<\;0,
+\quad \weff\in\left(-\tfrac19,\tfrac13\right),
+\end{equation}
+since the two leading factors are positive and $3\weff-1<0$ on that interval. At $\weff=0$ this
+gives $\dot S_{\rm tot}=-3\pi/GH$: the signed convention violates the GSL throughout matter
+domination.
+\end{theorem}
+\noindent Two qualifications fix the status of this result. First, the signed convention can be rescued
+by simultaneously reversing the heat-flux orientation ($\delta Q\to-\delta Q$), which lands back on
+the $|\kappa|$ result; the precise form of the claim is therefore that \emph{the only consistent
+sign package on the past inner trapping horizon is the $|\kappa|$ one}. Second, that conclusion is
+already established, by a different route: applying the Parikh--Wilczek tunneling method to the
+cosmological apparent horizon, Refs.~\cite{Helou:2015yqa,Helou:2015zma} find a temperature of
+constant positive \emph{sign} on any past-inner trapping horizon. The quadrant rule ---
+future-outer and past-inner positive, future-inner and past-outer negative --- is stated in that
+form in Ref.~\cite{Gutowski:2020fzb}, which attributes it to those same references, so the two are
+not independent. The tunneling temperature itself, for future-outer horizons in spherical
+symmetry, is derived in Ref.~\cite{Hayward:2008jq}; the apparent-horizon surface gravity used here
+is that of Ref.~\cite{Binetruy:2014ela}.
+
+We therefore claim not the conclusion but the route. Theorem~\ref{thm:T4} derives the
+tunneling-selected sign package from the second law alone, with no quantum field theory input
+whatsoever. Two independent principles converging on one convention is a robustness result for
+both, and the thermodynamic argument is available in settings where the tunneling calculation is
+not.
+
+\section{The split-entropy bound}\label{sec:T3}
+\begin{theorem}[Phantom bound]\label{thm:T3}
+If dark energy is the horizon term and carries no bulk entropy, while the bulk Gibbs sector
+contains matter (and radiation, which shifts the bound by $1.1\times10^{-4}$ today, i.e.\ by one
+part in $10^4$ of $w_{\min}$ itself), the GSL requires, for arbitrary $k_s$,
+\begin{equation}
+\wde\;\ge\;-1-\frac{3f_m^2}{f_{\rm de}\left(2f_{\rm de}+5f_m\right)},\qquad
+f_i\equiv\frac{\rho_i}{\rho_{\rm tot}} .
+\label{eq:T3}
+\end{equation}
+In the flat case $f_i=\Omega_i$ and equivalently
+$w_{\min}=-1-3\Omega_m^2/[(1-\Omega_m)(2+3\Omega_m)]$: $w_{\min}(0.3)=-1.133$, and $-1.14$ to
+$-1.16$ across the measured DESI~DR2 matter densities.
+\end{theorem}
+\noindent The genre has precursors. GSL analyses on the apparent horizon are numerous, both for
+particular dark-energy models \cite{Sheykhi:2009zv,Karami:2009ns} and for families of entropy
+correction \cite{Radicella:2010ss}. But the
+standard treatments in this area assign dark energy its own bulk Gibbs entropy, which restores the
+cancellation of Lemma~\ref{lem:T1} and returns an empty bound. The split accounting, the closed
+form of Eq.~\eqref{eq:T3}, and its exact $k_s$-independence appear to be new. A recent analysis of
+the GSL at phantom crossing for Barrow--Tsallis holographic dark energy \cite{Yerokhin:2026xwn}
+reaches a related conclusion --- that additional dark-energy entropy is required --- but is
+model-specific and works at the future event horizon rather than the apparent horizon.
+
+The $k_s$-independence, though exact, is not deep: the Friedmann constraint makes $\rA$ a function
+of $\rho_{\rm tot}$ alone, so curvature never enters the algebra (Appendix~\ref{app:proofs}). We
+state it because non-flat cases are conventionally treated separately in this literature.
+
+\subsection{Which models are in scope}\label{sec:members}
+Theorem~\ref{thm:T3} constrains an entropy \emph{bookkeeping}, not a citation list, and it is worth
+being precise about what that does and does not let us say about particular models.
+
+The premise has two parts: acceleration is sourced by a horizon-entropy term, and dark energy
+carries no independent bulk entropy. The second part is easy to state loosely and hard to check,
+because most papers in this literature never set up a generalized-second-law ledger at all, and so
+never make the assignment either way. Rather than impute a choice to authors who did not make one,
+we use a criterion the sources do answer in their own terms: \emph{is there a separate dark-energy
+fluid?} Where there is none --- where the accelerating term \emph{is} the horizon contribution ---
+no bulk dark-energy entropy exists to be assigned, and the split accounting is forced rather than
+chosen. Eq.~\eqref{eq:T3} then applies.
+
+That criterion is met, explicitly and by construction, in several established families. In
+entropic-force cosmology the surface term replaces the dark sector outright: dark energy is
+``obviated and the acceleration is due to an entropic force naturally arising from the information
+storage on the horizon surface screen'' \cite{Easson:2010av}. Ref.~\cite{Koivisto:2010tb}
+confronts entropic cosmologies of this kind with supernova, BAO and CMB data and supplies an
+effective equation of state for the generalized entropy-area branch, while reporting that the
+surface-term versions it examines do not by themselves produce dark energy. In the emergent-space picture expansion
+is driven by the difference between surface and bulk degrees of freedom
+\cite{Padmanabhan:2012ik}, again with no dark-energy fluid. In generalized-horizon-entropy
+cosmologies the accelerating term is produced by the entropy functional itself, and the
+dark-energy equation of state is an output rather than an input \cite{Tyagi:2025zov}.
+
+The complementary case is equally clear as a statement about bookkeeping, and we state it without
+attributing it to any particular paper: any treatment that gives dark energy an independent bulk
+Gibbs entropy alongside the horizon term falls outside Eq.~\eqref{eq:T3}. This is not a criticism,
+but the cost should be explicit. Such an assignment restores the exact cancellation of
+Lemma~\ref{lem:T1}, so those models are not merely unconstrained by Eq.~\eqref{eq:T3}: at this
+level of accounting they are untestable by the second law altogether. The choice that immunizes a
+model against the bound is the same choice that renders the second law uninformative about it.
+
+It is worth recording how unusual the split accounting is in practice, since that bears directly
+on what Theorem~\ref{thm:T3} can be expected to add. We examined the apparent-horizon GSL
+analyses of dark energy reachable from the citation lists of Refs.~\cite{Cruz:2026gsl,Radicella:2010ss}
+and the reviews they cite, reading each in its arXiv source rather than in summary
+\cite{Wang:2005pk,Gong:2006ma,Sheykhi:2009zv,Karami:2009ns,Bhattacharya:2010zf,Praseetha:2014deq,Cruz:2026gsl}.
+In every one of them dark energy carries a bulk Gibbs entropy of its own, alongside the horizon
+term. Not one adopts the configuration of Theorem~\ref{thm:T3}. That is precisely why those
+analyses return perfect squares and unconditional verdicts: giving dark energy a bulk entropy
+restores the cancellation of Lemma~\ref{lem:T1}. The split ledger is therefore not a contrived
+variant chosen to produce a bound, but the one bookkeeping in this family that has not been
+examined --- and, by the same token, the only one under which the second law has anything to say
+about $w$.
+
+Three caveats bound what we claim. First, membership is a property of the accounting and not of
+nature: a model can be moved either way by adopting a different bulk ledger, with the consequence
+just noted. Second, membership says nothing about whether a model is observationally viable. The
+two are independent, and conspicuously so here: the entropic-force models that most clearly satisfy
+our criterion are also the ones whose background phenomenology has been most sharply criticized
+\cite{Basilakos:2012ra,Koivisto:2010tb}. Eq.~\eqref{eq:T3} constrains a model's thermodynamic
+consistency, not its fit. Third, the theorem stands on its own. It constrains every model satisfying its
+premise, whether or not that model appears in the list above, and a misreading of any individual
+paper's bookkeeping would leave the result untouched. Readers applying the bound to a specific
+model should read that model's entropy budget directly rather than infer it from the family to
+which it belongs.
+
+\subsection{The sharp tier under the Hayward--Kodama temperature}\label{sec:T3HK}
+Corollary~\ref{cor:crossing} showed that the temperature prescription drops out of the GSL at a
+phantom crossing. That argument does not apply here: Theorem~\ref{thm:T3} breaks the perfect
+square, so the prescription no longer enters only through a term vanishing quadratically in
+$(1+\weff)$, and the bound must be recomputed rather than assumed to carry over.
+
+\begin{theorem}[Sharp tier, Hayward--Kodama branch]\label{thm:T3HK}
+With the same split accounting but the bulk sector evaluated at $T_{\rm HK}$, the flat-case GSL
+becomes a quadratic condition in $\wde$ whose numerator has leading coefficient
+$-9(\Omega_m-1)^2<0$. On the physical domain $T_{\rm HK}>0$, equivalently
+$\wde<1/[3(1-\Omega_m)]$, only the lower root is attainable and the condition is again one-sided,
+\begin{equation}
+\wde\;\ge\;w_{\min}^{\rm HK}(\Omega_m)\;=\;
+-\,\frac{1-3\Omega_m+\sqrt{9\Omega_m^{2}+4}}{3\,(1-\Omega_m)} .
+\label{eq:T3HK}
+\end{equation}
+This bound is \emph{strictly tighter} than Eq.~\eqref{eq:T3} for all $\Omega_m\in(0,1)$:
+$w_{\min}^{\rm HK}(0.3)=-1.092$ against $-1.133$.
+\end{theorem}
+\noindent Both branches, together with the robust tier of Sec.~\ref{sec:T5T6}, are plotted in
+Fig.~\ref{fig:bounds}. Two consequences follow. First, the pre-registered kill condition below uses the
+Gibbons--Hawking bound, which is the \emph{more permissive} of the two; a measurement that
+falsifies the class under $T_{\rm GH}$ falsifies it under $T_{\rm HK}$ a fortiori, so the
+registration is conservative with respect to a prescription choice that remains contested.
+Second, the two branches share the limit $\Omega_m\to0$, where both give
+$w_{\min}\to-1$ exactly, and the HK branch is tighter everywhere else; the consequences drawn
+below are therefore prescription-independent (Corollary~\ref{cor:norip}).
+
+Because $w_{\min}\to-1$ as $f_{\rm de}\to1$, asymptotic phantom is forbidden and phantom behavior
+must be transient. That statement is asymptotic, and on its own it does not exclude a finite-time
+singularity. It can be sharpened into a quantitative bound on how much dark energy the future
+holds.
+
+\begin{theorem}[No Big Rip, quantitative]\label{thm:norip}
+Consider any epoch $N_0$ with $f_m(N_0)\equiv f_{m0}\le1/3$ and $\rho_{\rm de}$ non-decreasing
+thereafter. Then for all $N>N_0$,
+\begin{equation}
+\frac{\rho_{\rm de}(N)}{\rho_{\rm de}(N_0)}\;\le\;
+\exp\!\left[\tfrac34\,r_0^{2}\right],\qquad r_0=\frac{f_{m0}}{1-f_{m0}} .
+\label{eq:norip}
+\end{equation}
+In particular $\rho_{\rm de}$, and hence $H$, remains bounded for all future time: no finite-time
+future singularity occurs. At the DESI Pantheon$^+$ value $\Omega_m=0.3114$ the bound is $1.166$.
+\end{theorem}
+\begin{proof}
+Eq.~\eqref{eq:T3} gives $1+\wde\ge-3f_m^2/[f_{\rm de}(2f_{\rm de}+5f_m)]$, so
+$d\ln\rho_{\rm de}/dN=-3(1+\wde)\le 9f_m^2/[f_{\rm de}(2f_{\rm de}+5f_m)]$. With
+$f_{\rm de}=1-f_m$, the identity $(1-f_m)(2+3f_m)-2=f_m(1-3f_m)$ shows the denominator is at least
+$2$ exactly when $f_m\le1/3$, so the right-hand side is bounded by $\tfrac92f_m^2$. Since
+$\rho_{\rm tot}\ge\rho_{\rm de}$ and $\rho_{\rm de}$ is non-decreasing,
+$f_m\le\rho_m/\rho_{\rm de}\le r_0e^{-3(N-N_0)}$. Note that $f_m$ also stays below $1/3$, but for a
+separate reason: $\rho_m$ decreases and $\rho_{\rm de}$ does not, so $\rho_m/\rho_{\rm de}$ and
+hence $f_m=(1+\rho_{\rm de}/\rho_m)^{-1}$ decrease monotonically, giving $f_m\le f_{m0}\le1/3$
+throughout. (The exponential bound alone would not suffice: $r_0$ reaches $1/2$ at
+$f_{m0}=1/3$.) Integrating,
+$\ln[\rho_{\rm de}(N)/\rho_{\rm de}(N_0)]\le\tfrac92r_0^2\int_0^\infty e^{-6u}du=\tfrac34r_0^2$.
+\end{proof}
+\noindent The bound is not saturated --- numerical integration of the extremal trajectory gives $1.087$
+against the analytic $1.166$ at $\Omega_m=0.3114$ --- but it is closed-form and zero-parameter.
+Its content is considerably stronger than the absence of a Big Rip: the class permits an increase
+in the dark-energy density of at most $16.6\%$, $17.9\%$ and $19.5\%$ over the entire future, at
+the $\Omega_m$ of the three DR2 datasets respectively. The singularity
+is excluded not asymptotically, but by a finite margin available at the present epoch.
+
+\begin{corollary}[Prescription independence]\label{cor:norip}
+Theorem~\ref{thm:norip} holds under either temperature prescription.
+\end{corollary}
+\noindent The proof integrates the Gibbons--Hawking bound, Eq.~\eqref{eq:T3}. Since
+Eq.~\eqref{eq:T3HK} is strictly tighter for every $\Omega_m\in(0,1)$, it bounds
+$d\ln\rho_{\rm de}/dN$ at least as strongly at every epoch, and the same growth bound follows a
+fortiori. (Agreement of the two branches in the limit $\Omega_m\to0$ alone would not suffice: the
+proof integrates over all $N$, so what is needed is a bound at every $f_m$, not only as
+$f_m\to0$.)
+
+Two other routes reach a comparable conclusion from different premises. Radicella and
+Pav\'on require $S'\ge0$ \emph{together with} $S''\le0$ in the scale factor, obtaining approach to
+thermodynamic equilibrium at large $a$ \cite{Radicella:2011qpl}, and a final de Sitter era on the
+same premises \cite{Mimoso:2013zhp}. Entropy concavity is a physical postulate about how
+equilibrium is approached, and is strictly stronger than what we assume. In holographic Ricci dark energy embedded in a Randall--Sundrum braneworld, a Big Rip is
+avoided instead through extra-dimensional dynamics \cite{Feng:2009hr} --- a mechanism that is both
+model-specific and unrelated to ours. Theorem~\ref{thm:norip}
+uses the second law and nothing else, and unlike either it is quantitative.
+
+\section{Two tiers and the duration bound}\label{sec:T5T6}
+\begin{proposition}[Robust tier]\label{prop:T6}
+For \emph{any} bulk-entropy bookkeeping, the GSL is the exact statement
+$\dot S_h\ge-\dot S_{\rm bulk}$. If in addition
+$|\dot S_{\rm bulk}|\ll|\dot S_h|$, then $\dot S_h\ge0$ up to that fractional error, hence
+$\dot H\le0$ and
+\begin{equation}
+\wde\;\ge\;-1/f_{\rm de}(z).
+\label{eq:T6}
+\end{equation}
+Theorem~\ref{thm:T3} is the sharp tier, obtained by adding the Gibbs-at-horizon-temperature bulk
+sector.
+\end{proposition}
+\noindent We state this as a proposition rather than a theorem because the second premise is a
+numerical fact about our universe, not a mathematical one, and it deserves to be checked
+explicitly. The GSL constrains \emph{rates}, so a comparison of total entropies would not suffice.
+Per $e$-fold the horizon term is $|dS_h/dN|=3|1+\weff|S_h\sim10^{121}$ for $S_h\sim10^{122}$ and
+$|1+\weff|\sim0.3$. The bulk sector is dominated by supermassive black holes at
+$S_{\rm bulk}\sim10^{104}$; even if the \emph{entire} bulk entropy were created or destroyed
+within a single $e$-fold, $|dS_{\rm bulk}/dN|\lesssim10^{104}$. The ratio is $\sim10^{-17}$, and
+Eq.~\eqref{eq:T6} holds to that precision.
+
+The sign of $\dot S_{\rm bulk}$ is immaterial, which is why the premise is a bound on its
+magnitude rather than the more familiar $\dot S_{\rm bulk}\ge0$. If positive, it can offset at
+most $10^{-17}$ of $\dot S_h$. If negative, the GSL requires $\dot S_h>0$ strictly and the
+conclusion only strengthens --- and negative is the relevant case, since black holes accreting
+phantom energy \emph{lose} mass \cite{Babichev:2004yx}, and hence horizon entropy, since
+$S\propto M^2$ --- an inference we draw, not one drawn there. Adopting
+$\dot S_{\rm bulk}\ge0$ would exclude by assumption the configuration the robust tier is intended
+to cover.
+
+The two-tier split answers the standard objection to Theorem~\ref{thm:T3} --- that the Gibbs
+entropy at horizon temperature is not the actual entropy census --- by making the objection
+irrelevant to the weaker claim. A constant-comoving-entropy analysis reaching a related
+conclusion, that GSL violation is possible only when dark energy dominates, appears in
+Ref.~\cite{Gong:2006ma}; the known failure of the GSL for phantom-plus-black-hole configurations
+at the future event horizon \cite{Izquierdo:2006tp,Izquierdo:2006mt} is a special case of
+Proposition~\ref{prop:T6}. The contrast is instructive: without a black hole the same authors find
+the GSL \emph{satisfied} for a phantom fluid at that horizon \cite{Izquierdo:2005ku}, so it is the
+census sector, not the phantom expansion alone, that breaks it.
+
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{Fig1.pdf}
+\caption{The three bounds as functions of $\Omega_m$, and the two-tier structure they define.
+Below the robust tier (blue) the GSL is violated under \emph{any} bulk-entropy bookkeeping
+(Proposition~\ref{prop:T6}); the lighter band above it is excluded only once the
+Gibbs-at-horizon-temperature sector is added (Theorem~\ref{thm:T3}). The two temperature
+prescriptions differ, with $T_{\rm HK}$ (dashed red) strictly tighter than $T_{\rm GH}$ (solid
+red) everywhere; shading follows $T_{\rm GH}$, the more permissive branch, which is what we
+pre-register. All three bounds converge on $w=-1$ as $\Omega_m\to0$, which is the mechanism behind
+Theorem~\ref{thm:norip}, and all diverge as $\Omega_m\to1$, leaving the bound inert at high
+redshift. The green band marks the measured DESI~DR2 matter densities.}
+\label{fig:bounds}
+\end{figure}
+
+\begin{assumption}[Interior holographic bound]\label{ass:dbound}
+Write $S_{\rm in}(N)$ for the total entropy contained within the apparent horizon at $e$-fold time
+$N$. We assume $S_{\rm in}(N)\le S_h(N)$ throughout the phase considered.
+\end{assumption}
+\noindent The premise requires careful statement, since Theorem~\ref{thm:T5} is conditional on it and on
+nothing else. It is the form in which the
+holographic bound is usually quoted for a causal diamond, and it is implied by the covariant
+entropy bound \cite{Bousso:1999xy} applied to a light-sheet of the apparent horizon, in the form
+in which Ref.~\cite{Bousso:2000nf} applies it to a causal diamond in de Sitter space. It is
+\emph{not} identical to Bousso's D-bound \cite{Bousso:2000md}, whose sharp statement in de Sitter
+space is $S_{\rm matter}\le S_0-S_h$ with $S_0$ the entropy of empty de Sitter: that form is
+stronger, and its derivation assumes an asymptotically de Sitter background rather than a
+shrinking FLRW apparent horizon. We claim neither the de Sitter derivation nor a covariant proof
+on a shrinking apparent horizon. It remains the least secure premise in the paper --- the only
+ingredient neither derived here nor imported as a theorem established elsewhere --- which is why
+Sec.~\ref{sec:budget} gives an independent route to the same conclusion that does not use it.
+\begin{theorem}[Duration bound]\label{thm:T5}
+Under Assumption~\ref{ass:dbound}, and since the GSL constrains the net interior entropy change
+inclusive of escape flux, any dark-energy-dominated phase with total equation of state
+$\weff<-1$ terminates within $N_{\max}$ $e$-folds, where
+\begin{equation}
+N_{\max}=\frac{\ln\!\left[2/(1+x_0)\right]}{3\,|1+\weff|},\qquad
+x_0=S_{\rm in}/S_h\big|_{\rm onset},
+\end{equation}
+independently of how much produced entropy exits the horizon. Taking the observed interior
+entropy, dominated by supermassive black holes at $S_{\rm in}\simeq3\times10^{104}$
+\cite{Egan:2009yy}, against $S_h\simeq2.3\times10^{122}$ gives $x_0\simeq1.4\times10^{-18}$ and
+hence $N_{\max}\simeq\ln2/(3|1+\weff|)$: $2.3$ $e$-folds at $\weff=-1.1$, $4.6$ at
+$\weff=-1.05$. Note that $x_0$ is an astrophysical number while the ceiling $x\le1$ is
+holographic; Sec.~\ref{sec:budget} takes up that mismatch.
+\end{theorem}
+\noindent The escape loophole closes itself: entropy leaving the horizon leaves the GSL ledger
+entirely, so escape makes the inequality \emph{harder} to satisfy and cannot prolong a phantom
+phase. Note that Theorem~\ref{thm:T5} uses only $\dot S_h$ and Assumption~\ref{ass:dbound}, never
+the bulk Gibbs sector, so unlike the rate bound below it is independent of the temperature
+prescription (Sec.~\ref{sec:presc}). We are aware of no prior thermodynamic duration bound of this kind. The D-bound has been
+verified for black holes embedded in phantom universes \cite{Nouicer:2009vw}, but no duration
+limit is derived there; and the braneworld route to avoiding a Big Rip \cite{Feng:2009hr} turns on
+extra-dimensional dynamics, as noted above.
+
+\subsection{The interior budget: a sharper duration bound without the holographic premise}
+\label{sec:budget}
+Assumption~\ref{ass:dbound} supplies a \emph{ceiling}, $S_{\rm in}\le S_h$, and
+Theorem~\ref{thm:T5} asks how long the interior takes to reach it. But the initial value used
+there, $x_0\sim10^{-18}$, was obtained from astrophysics --- the entropy of collapsed structure,
+dominated by supermassive black holes at $S_{\rm in}\simeq3\times10^{104}$ \cite{Egan:2009yy} ---
+while the ceiling was taken from holography. Using one premise for the floor and a different one
+for the ceiling is inconsistent, and the inconsistency is not marginal: the two differ by eighteen
+orders of magnitude.
+
+Applying the astrophysical accounting to the ceiling as well gives a much stronger conclusion.
+Per $e$-fold, a total-phantom phase costs the horizon $3|1+\weff|S_h$, which is
+$7\times10^{121}$ at $|1+\weff|=0.1$ for $S_h\simeq2.3\times10^{122}$. The entire collapsed-structure
+budget, released instantaneously, supplies $3\times10^{104}$ --- enough for $5\times10^{-18}$
+$e$-folds.
+
+\begin{proposition}[Budget-limited duration]\label{prop:budget}
+If the entropy available to the horizon interior during an accelerating phase is bounded by the
+collapsed-structure budget $S_{\rm in}^{\max}$, then a total-phantom phase lasts at most
+\begin{equation}
+\Delta N\;\le\;\frac{S_{\rm in}^{\max}}{3\,|1+\weff|\,S_h}\;\simeq\;5\times10^{-18}
+\;\;\text{$e$-folds}
+\label{eq:budget}
+\end{equation}
+at $|1+\weff|=0.1$.
+\end{proposition}
+\noindent We state this as a duration bound rather than an outright exclusion because that is what
+the argument gives; the exclusion is a numerical consequence, not a logical one. The permitted
+duration exceeds a single $e$-fold only for $|1+\weff|\lesssim5\times10^{-19}$, so for any
+$\weff$ distinguishable from $-1$ the phase is shorter than any physically meaningful interval.
+Two approximations are harmless at this magnitude and worth naming: $S_h$ itself shrinks during
+the phase, which relaxes the requirement slightly, and we have allowed the entire budget to be
+released instantaneously.
+
+The premise is astrophysical rather than holographic: structure formation is quenched
+once acceleration sets in, so the collapsed-structure budget is not replenished, and the interior
+cannot approach the holographic ceiling. That premise is contestable, but it is
+\emph{computable} and observationally anchored, which the covariant bound on a shrinking apparent
+horizon is not.
+
+Two remarks fix how Proposition~\ref{prop:budget} sits against the rest. First, it agrees with
+Proposition~\ref{prop:T6}: both rest on the same physical fact, that the bulk sector is negligible
+against the horizon, and Eq.~\eqref{eq:budget} is its integrated form. Proposition~\ref{prop:T6}
+says the rate cannot be sustained; Proposition~\ref{prop:budget} says how little total duration the
+budget buys. Second, it does \emph{not} supersede Theorem~\ref{thm:T5}, which retains a
+distinct role. Theorem~\ref{thm:T5} grants the interior the maximum entropy the holographic bound
+permits --- eighteen orders more than astrophysics supplies --- and still returns a finite
+duration. It is therefore the conservative statement, robust to any objection that the
+astrophysical budget has been underestimated, at the cost of being weaker by a factor
+$\sim5\times10^{17}$. The pattern is the two-tier architecture of Sec.~\ref{sec:T5T6} applied to
+the duration question: an assumption-light bound that is weak, and a sharper one that costs a
+physical premise.
+
+Finally, Theorem~\ref{thm:T3} is an equilibrium statement, and it is worth recording what
+replaces it when that premise is dropped. Let the sector carry an internal, irreversible
+production rate $\dot S_i\ge0$, so that the total becomes
+$\dot S_{\rm tot}=\dot S_i+\dot S_{\rm eq}$, with $\dot S_{\rm eq}$ the equilibrium rate of
+Eq.~\eqref{eq:T3rate}. Since $\dot S_{\rm eq}/(HS_h)$ is exactly the bracket of that equation,
+the GSL $\dot S_{\rm tot}\ge0$ reads
+\begin{equation}
+\frac{\dot S_i}{HS_h}\;\ge\;-\tfrac32\left[3\Omega_m^2+\Omega_{\rm de}(2+3\Omega_m)(1+\wde)\right],
+\label{eq:driven}
+\end{equation}
+of which Eq.~\eqref{eq:T3} is the case $\dot S_i=0$. A determination of $\wde$ below $w_{\min}$
+therefore does not by itself violate the second law: it converts Eq.~\eqref{eq:driven} into a
+lower bound on the irreversible production the sector must supply, so that the equilibrium bound
+becomes a measurement of that production rather than a veto. Whether such production is
+physically available is a question about particular models, not about the class.
+
+\subsection{What is and is not prescription-dependent}\label{sec:presc}
+Theorems~\ref{thm:T3} and \ref{thm:T3HK} raise an obvious question about the rest of the results,
+and it has a clean answer. The horizon entropy $S_h$ and its rate carry no temperature; the
+temperature enters only when the bulk sector is converted from heat to entropy through
+$\dot S_{\rm bulk}=(\dot E+p\dot V)/T$. Table~\ref{tab:presc} sorts the results accordingly.
+
+\begin{table}[t]
+\caption{A result is sensitive to the temperature prescription precisely when its derivation
+passes through the bulk Gibbs sector. The prescription-dependent entries change as follows: the
+coefficient of Lemma~\ref{lem:T1} is $9/2$ under $T_{\rm GH}$ and $9/(1-3\weff)$ under
+$T_{\rm HK}$; the bound of Theorem~\ref{thm:T3} becomes Theorem~\ref{thm:T3HK}. Where the entry is
+``no'', the two prescriptions give identical results.}
+\label{tab:presc}
+\small
+\begin{tabular}{@{}lcc@{}}
+\hline
+Result & Gibbs & Presc.-dep. \\
+\hline
+Lemma~\ref{lem:T1}, coefficient & yes & yes \\
+Lemma~\ref{lem:T1}, conclusion & --- & no \\
+Thm~\ref{thm:T2}, baseline term & yes & yes \\
+Thm~\ref{thm:T2}, $\varepsilon,\varepsilon'$ terms & no & \textbf{no} \\
+Thm~\ref{thm:T3}, bound & yes & \textbf{yes} \\
+Thm~\ref{thm:norip}, no Big Rip & --- & \textbf{no} \\
+Thm~\ref{thm:T5}, rate bound & yes & yes \\
+Thm~\ref{thm:T5}, duration bound & no & \textbf{no} \\
+Prop.~\ref{prop:T6}, robust tier & no & \textbf{no} \\
+Lemma~\ref{lem:gamma}, $\dot\Sigma_S$ term & no & \textbf{no} \\
+\hline
+\end{tabular}
+\end{table}
+
+\noindent The rule is exact and structural: \emph{a result is prescription-dependent precisely
+when its derivation passes through the bulk Gibbs sector.} This explains
+Corollary~\ref{cor:crossing} without computation --- $\varepsilon$ lives in $S_h$, so its
+coefficients cannot see $T$, and at a crossing the only term that can is the one that vanishes.
+It also explains why the two assumption-light results, the robust tier and the duration bound, are
+immune: both are consequences of $\dot S_h$ and a bound on interior entropy, and neither ever
+converts heat into entropy at a horizon temperature.
+
+The practical upshot for a reader who distrusts apparent-horizon thermodynamics is that the
+robust tier, the duration bound and Theorem~\ref{thm:norip} survive that distrust intact.
+
+The same sensitivity has been observed from the other side. Ref.~\cite{Cruz:2026gsl} obtains an
+$\weff$-dependent bound on the entropy-area exponent by assigning the bulk fluid a temperature
+that evolves independently of the horizon's, and recovers only an $\weff$-independent bound when
+the two temperatures are set equal. Which of the two prescriptions is physical is not settled
+here; what the comparison shows is that the discriminating content of the law at this horizon sits
+in that choice, which is the reason the present paper reports its own sharp tier as conditional.
+
+\section{Confrontation with DESI DR2}\label{sec:data}
+We use the official public DESI~DR2 $w_0w_a$CDM chains \cite{DESI:2025zgx,DESI:2025fii} (DESI DR2
+BAO $+$ Planck 2018 low-$\ell$ $+$ NPIPE CamSpec $+$ ACT-DR6 lensing $+$ one SN sample), all four
+chains per dataset, evaluating the margin $w(z)-w_{\min}(\Omega_m(z))$ per posterior sample and
+minimizing over $z$. Effective sample sizes are $6.1$, $3.7$ and $6.6\times10^4$. A re-fit of the DESI DR1 likelihood
+finds $w_0$--$w_a$ values consistent with these and argues that the acceleration has already
+peaked \cite{Wang:2025vtw}. Results are collected in Table~\ref{tab:margins}.
+
+\begin{table*}[t]
+\caption{Posterior-weighted margins $\min_z[w(z)-w_{\min}(\Omega_m(z))]$ against the three bounds,
+from the official DESI~DR2 chains (effective sample sizes $3.7$--$6.6\times10^4$). ``Worst'' is
+the single most extreme posterior sample. $d_{\rm kill}$ is the minimum Mahalanobis distance from
+the posterior mean to the violation region, evaluated in the full $(w_0,w_a,\Omega_m)$ space. No
+posterior sample violates any of the three bounds.}
+\label{tab:margins}
+\begin{ruledtabular}
+\begin{tabular}{lccccccc}
+ & \multicolumn{3}{c}{sharp tier, $T_{\rm GH}$} & \multicolumn{2}{c}{sharp tier, $T_{\rm HK}$}
+ & robust tier & \\
+\cline{2-4}\cline{5-6}\cline{7-7}
+Dataset & mean & $2.5\%$ & worst & mean & $2.5\%$ & $2.5\%$
+ & $d_{\rm kill}$ (GH / HK) \\
+\hline
+DESI+CMB+Pantheon$^+$ & $+0.299$ & $+0.194$ & $+0.051$ & $+0.247$ & $+0.152$ & $+0.493$
+ & $5.25\sigma$ / $4.57\sigma$ \\
+DESI+CMB+DESY5        & $+0.372$ & $+0.282$ & $+0.158$ & $+0.310$ & $+0.235$ & $+0.591$
+ & $6.58\sigma$ / $5.91\sigma$ \\
+DESI+CMB+Union3       & $+0.430$ & $+0.307$ & $+0.104$ & $+0.358$ & $+0.256$ & $+0.620$
+ & $5.17\sigma$ / $4.76\sigma$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+The headline is the credible quantile: the sharp-tier margin exceeds $+0.19$ at $95\%$
+credibility under $T_{\rm GH}$ and $+0.15$ under the tighter $T_{\rm HK}$ branch of
+Theorem~\ref{thm:T3HK}, while the robust tier clears by $+0.49$. None of the $\sim\!10^5$
+posterior samples per dataset violates any of the three bounds; the single most
+extreme sample clears the Gibbons--Hawking bound by $+0.05$ and the tighter Hayward--Kodama bound
+by $+0.01$.
+
+Two remarks on the statistics. First, we do not adopt a Monte Carlo $P({\rm violation})$ as the
+decision statistic even though the chains now support $P<5\times10^{-5}$ at $95\%$~CL, because a
+null result at that level is set by the sample size rather than by the posterior, and any tighter
+figure would require Gaussian tail extrapolation at ${\sim}5\sigma$ --- precisely where
+Gaussianity is least defensible. Second, $d_{\rm kill}$ is evaluated in the full
+$(w_0,w_a,\Omega_m)$ space rather than in the $(w_0,w_a)$ plane at fixed $\Omega_m$. This matters:
+$\Omega_m$ is a derived parameter, absent from the published covariance, but it is strongly
+correlated with $w_0$ ($r=+0.60$, $+0.60$, $+0.82$) and it enters the bound through
+$w_{\min}(\Omega_m)$. Holding it fixed shortens the apparent distance to falsification by
+$0.3$--$0.4\sigma$, in the optimistic direction.
+The DR2-preferred quintom shape --- phantom in the past, crossing near $z\approx0.5$,
+$\wde>-1$ today --- is the only shape the class permits (Theorem~\ref{thm:norip}).
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{Fig2.pdf}
+\caption{GSL kill region (red) in the $(w_0,w_a)$ plane, drawn at $\Omega_m=0.31$, with $68\%$ and
+$95\%$ credible contours from the official DESI~DR2 $w_0w_a$CDM chains. Solid: the kill boundary
+of Eq.~\eqref{eq:T3} under $T_{\rm GH}$, which is what we pre-register. Dashed: the strictly
+tighter boundary of Eq.~\eqref{eq:T3HK} under $T_{\rm HK}$. All three posteriors clear both. The
+margins quoted in Table~\ref{tab:margins} use each sample's own $\Omega_m$ rather than this fixed
+value. The separation between the posteriors and the kill region is the point of the figure rather
+than a shortcoming of it: the bound is a consistency requirement on the class, not a fit competing
+with $w_0w_a$CDM, and what it buys is a falsifier that present data do not trigger.}
+\label{fig:kill}
+\end{figure}
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{Fig3.pdf}
+\caption{The margin above the Gibbons--Hawking bound as a function of redshift: median (line) and
+$95\%$ credible interval (band) over the posterior samples of each dataset. Markers show where
+each median is smallest. The constraint is a low-redshift statement --- it is tightest at
+$z\approx0.03$--$0.19$ and inert by $z\approx1$ --- and the margin is positive throughout. Note
+that the band here and the credible interval in Table~\ref{tab:margins} are different statistics:
+the band is the margin at each fixed $z$, while the tabulated quantile is that of
+$\min_z[w(z)-w_{\min}]$ over posterior samples, and is therefore the smaller number.}
+\label{fig:margin}
+\end{figure}
+
+Fig.~\ref{fig:kill} shows the kill region against the posteriors, and
+Fig.~\ref{fig:margin} the margin as a function of redshift. The latter makes visible what the
+$(w_0,w_a)$ plane cannot: the bound constrains the low-redshift equation of state, is tightest at
+$z\approx0.03$--$0.19$, and is inert by $z\approx1$. This is why the decision will be made by
+low-$z$ measurements rather than by improved high-$z$ leverage.
+
+\textbf{Pre-registered kill condition:} a robust determination of $\wde(z\lesssim0.2)<w_{\min}$
+of Eq.~\eqref{eq:T3}, evaluated at the measured $\Omega_m$, falsifies every model satisfying the
+premise of Theorem~\ref{thm:T3} --- the class characterized in Sec.~\ref{sec:members}.
+
+One distinction should be stated plainly, since pre-registration is otherwise easy to overclaim.
+The DR2 confrontation above is \emph{not} a pre-registered test: those chains were public before
+this analysis was written, and Table~\ref{tab:margins} is a consistency check on existing data.
+What is pre-registered is the condition itself, the decision statistic $d_{\rm kill}$, and the
+code that evaluates them, fixed by a tagged release that predates DESI~DR3 and any subsequent
+low-redshift reconstruction. Those are the data that will decide the question, and they do not yet
+exist. See the Data Availability statement.
+
+\subsection{Relation to Bayesian model comparison}
+Passing an inequality and winning a model comparison are different statements, and the class does
+not currently do both. Tyagi \emph{et al.}\ \cite{Tyagi:2025zov} fit
+generalized-entropy cosmologies to DR2 and find the data favor Bekenstein--Hawking, disfavoring
+the generalized-entropy alternatives at $\Delta\log B\sim-8$ to $-13$. We do not dispute that result. It is, however, orthogonal to what is computed here: their statistic asks
+which model the data prefer; ours asks whether any member of the class is thermodynamically
+inconsistent with the data. A class can be simultaneously self-consistent and disfavored in fit
+quality --- indeed that is the generic situation for any conservative extension --- and the two
+verdicts constrain different things. A model excluded by the present inequality is excluded whatever its Bayes factor; a model with an
+unfavorable Bayes factor may nonetheless be thermodynamically consistent.
+
+\subsection{Convergence with the trans-Planckian censorship bound}
+The closest architectural sibling to this paper is the confrontation of the trans-Planckian
+censorship conjecture (TCC) with DESI DR2 quintom-B \cite{Li:2025cxn}. Both derive a
+``acceleration must be transient'' statement from a fundamental principle and test it against the
+same data, and the genre is therefore precedented. The instances differ on every axis that
+matters. The premise is a quantum-gravity conjecture there and the second law here. The target is
+any accelerating phase there and specifically phantom within the entropic class here. The
+sharpness is not comparable either: swampland-based analyses bound the total remaining duration of
+acceleration \cite{Payeur:2024kyy,Andrei:2022rhi}, but on timescales far longer than the
+$N_{\max}\approx2.3$ $e$-folds at $\weff=-1.1$ of Theorem~\ref{thm:T5}, and they yield no
+$w_{\min}(\Omega_m)$, no kill contour, and no tiering by assumption strength.
+
+The convergence of two independent principles --- one from quantum gravity, one from
+thermodynamics --- on the transience of phantom behavior is itself notable. Neither derivation
+supports the other logically, but a DESI DR3 measurement of sustained phantom at low redshift
+would falsify both at once, which makes the joint statement unusually exposed.
+
+\section{Loopholes and closure paths}\label{sec:loopholes}
+\emph{(i) The Gibbs-at-horizon-temperature assumption.} Theorem~\ref{thm:T3} treats the formal
+fluid Gibbs entropy as the thermodynamic conjugate for the GSL, which is standard in this
+literature but is not the actual entropy census. We should be plain about how much weight this
+bears. The matter inside the horizon is not in equilibrium at $T_{\rm GH}\sim10^{-33}$~eV; the
+identification is a formal device, universal in this literature but not derived from any
+microphysical argument, and the sharp tier --- Eq.~\eqref{eq:T3}, the kill region, and
+Fig.~\ref{fig:kill} --- rests on it entirely. Our position is that it is strong enough to carry a
+\emph{conditional} result and not strong enough to carry an unconditional one, which is why this
+paper is built in two tiers rather than one. The two-tier structure shields the conclusion:
+the robust tier of Proposition~\ref{prop:T6} assumes only that the bulk contribution is negligible
+against the horizon term, $|\dot S_{\rm bulk}|\ll|\dot S_h|$, for \emph{either} sign of
+$\dot S_{\rm bulk}$ and under any bookkeeping. The sharp tier adds local equilibrium at the horizon
+temperature. Both descend from the same premise, the sharp tier simply assuming more, so the
+tiering is not post hoc.
+
+\emph{(ii) Volume choice.} We take $V=\tfrac{4\pi}{3}\rA^3$, the convention used throughout this
+literature \cite{Wang:2005pk,Gong:2006ma,Akbar:2006kj}. It is the flat volume rather than the
+curvature-corrected proper volume; for $|\Omega_k|<0.002$ the distinction is numerically
+irrelevant, but it is a choice, and Ref.~\cite{Bak:1999hd} is explicit that the two differ in
+non-flat cases.
+
+\emph{(iii) Is the split accounting definitional or physical?} It is definitional, and we claim
+nothing about models outside it. As set out in Sec.~\ref{sec:members}, the operative question is
+whether a separate dark-energy fluid exists at all: where the accelerating term \emph{is} the
+horizon contribution, there is no bulk dark-energy entropy to assign and the split is forced. Any
+model that does introduce such a fluid and gives it an independent Gibbs entropy restores the
+cancellation of Lemma~\ref{lem:T1}, and is untouched by Eq.~\eqref{eq:T3} --- and equally,
+untested by the GSL.
+
+\emph{(iv) The interior holographic bound.} Assumption~\ref{ass:dbound} is a premise, not a
+result, and Theorem~\ref{thm:T5} is conditional on it. Its precise status, and how it differs from
+Bousso's de Sitter D-bound, is set out where it is stated. The exposure is limited by
+Proposition~\ref{prop:budget}, which bounds the same duration from the collapsed-structure budget
+and uses no holographic input at all; a reader who rejects Assumption~\ref{ass:dbound} loses
+Theorem~\ref{thm:T5} but keeps a bound eighteen orders tighter. A covariant proof on a shrinking
+apparent horizon would nonetheless upgrade Theorem~\ref{thm:T5} from conditional to unconditional,
+and remains a worthwhile technical target.
+
+\section{Conclusions}\label{sec:conclusions}
+The generalized second law is empty on the baseline entropic dark-energy configuration and sharp
+on the physically motivated one. That contrast is the paper's organizing result: it tells us where
+in the space of assumptions the thermodynamic information actually lives, and it invalidates those published GSL tests that operate at the degenerate level.
+
+Where the law does constrain, it constrains in a useful direction. The split-entropy bound is
+zero-parameter and exactly independent of spatial curvature, and it does more than forbid
+asymptotic phantom: by Theorem~\ref{thm:norip} the dark-energy density can grow by less than
+$20\%$ over the entire future of the universe, so the singularity is excluded by a margin that can
+be evaluated today. The DESI~DR2 posteriors satisfy the bound with room to spare, and the
+trajectory they prefer is the shape the bound permits.
+
+Two premises that might have been thought load-bearing turn out not to be. The temperature
+prescription is one: we classify exactly which results depend on it, and the assumption-light ones
+do not. The interior holographic bound is the other: it yields a finite duration for a
+total-phantom phase, but the collapsed-structure entropy budget confines such a phase to under
+$10^{-17}$ $e$-folds, eighteen orders tighter, using no holographic input. What remains genuinely assumed is
+the identification of the bulk Gibbs entropy at the horizon temperature, and that is what the
+robust tier is there to survive.
+
+The kill condition, the decision statistic $d_{\rm kill}$, and the code that evaluates them are
+fixed by a tagged release. That release predates DESI~DR3 but not DR2, so the confrontation
+reported here is a check on public data; the registered test is the one DR3 will perform.
+
+The measurement that matters is $w(z)$ at $z\lesssim0.2$, where the bound is tightest and where
+DESI DR3, Euclid and low-$z$ supernova samples will improve fastest. Two ways of stating how far
+away the decision is. Holding the DR2 central values fixed, the errors would have to shrink by a
+factor $2.6$ (Pantheon$^+$, Union3) to $3.3$ (DESY5) --- to $\sigma(w_0)\approx0.017$--$0.034$ ---
+before the kill region reached the $95\%$ credible contour. Holding the errors fixed instead, $w_0$
+alone would have to move by $-0.31$ to $-0.49$, i.e.\ by $5.5$--$7.0\sigma$. That is slightly
+further than $d_{\rm kill}$, which is $5.2$--$6.6\sigma$, and the gap is informative: the
+shortest route to falsification is not a shift in $w_0$ alone but a joint downward shift in $w_0$
+and $\Omega_m$, which is the direction the posterior correlation already favors.
+
+Either route represents a substantial change rather than a marginal refinement. The class is safe
+on present data and will not be decided by a small improvement in precision. What would decide it
+quickly is a downward shift in low-redshift $w_0$ --- precisely the direction in which the DR2
+quintom preference does \emph{not} point.
+
+\appendix
+\section{Proofs of Lemma~\ref{lem:T1} and Theorem~\ref{thm:T3}}\label{app:proofs}
+
+Both follow from one kinematic identity. With $\rA=(H^2+k_s/a^2)^{-1/2}$ the Friedmann constraint
+reads $\rA^2=3/8\pi G\rho_{\rm tot}$, so $\rA$ is fixed by the total density alone and curvature
+never appears explicitly. Differentiating and using $\dot\rho_{\rm tot}=-3H\rho_{\rm tot}(1+\weff)$,
+\begin{equation}
+\rAdot=\tfrac32\,H\rA\,(1+\weff),
+\label{eq:rAdot}
+\end{equation}
+valid for every $k_s$. Two consequences used repeatedly: $\dot V=\tfrac92H(1+\weff)V$ for
+$V=\tfrac{4\pi}{3}\rA^3$, and $\rho_{\rm tot}V=\rA/2G$.
+
+\emph{Lemma~\ref{lem:T1}.} The horizon term is
+$\dot S_h=(2\pi\rA/G)\rAdot=3\pi\rA^2H(1+\weff)/G$ by Eq.~\eqref{eq:rAdot}. For the bulk, write
+the Gibbs relation as $T\dot S_{\rm bulk}=V\dot\rho+(1+\weff)\rho\dot V$, and substitute both
+$\dot\rho$ and $\dot V$:
+\begin{equation}
+T\dot S_{\rm bulk}=H(1+\weff)\left[-3+\tfrac92(1+\weff)\right]\rho V .
+\end{equation}
+Dividing by $T_{\rm GH}=1/2\pi\rA$ and using $\rho V=\rA/2G$ gives
+$\dot S_{\rm bulk}=(\pi\rA^2H/G)(1+\weff)[-3+\tfrac92(1+\weff)]$. Adding the two,
+\begin{equation}
+\begin{split}
+\dot S_{\rm tot}&=\frac{\pi\rA^2H}{G}(1+\weff)
+\Big[\underbrace{3-3}_{\rm cancels}+\tfrac92(1+\weff)\Big]\\
+&=\frac{9\pi}{2G}(1+\weff)^2H\rA^2 .
+\end{split}
+\end{equation}
+The perfect square is the residue of an exact cancellation between the horizon term
+$+3(1+\weff)$ and the $V\dot\rho$ piece of the bulk term $-3(1+\weff)$. Under $T_{\rm HK}$ only the
+prefactor changes, since the temperature divides the whole bulk sector.
+
+\emph{Theorem~\ref{thm:T3}.} The cancellation above is exact only because the \emph{same}
+$\rho_{\rm tot}$ drives both terms. In the split accounting it does not: the horizon still
+responds to everything, $\dot H=-4\pi G[\rho_m+(1+\wde)\rho_{\rm de}]$, while the bulk Gibbs sector
+contains matter alone. The two $3(1+\weff)$ pieces therefore no longer match, and what survives is
+a genuine inequality. In the flat case, normalizing by $\pi/GH$,
+\begin{equation}
+\dot S_{\rm tot}\;\propto\;\tfrac32\left[3\Omega_m^2+\Omega_{\rm de}(2+3\Omega_m)(1+\wde)\right],
+\label{eq:T3rate}
+\end{equation}
+whose $\wde$ coefficient $\Omega_{\rm de}(2+3\Omega_m)$ is strictly positive for
+$0<\Omega_m<1$. The GSL is therefore equivalent to $\wde\ge w_{\min}$, with $w_{\min}$ the root of
+Eq.~\eqref{eq:T3rate} --- the direction of the inequality follows from that sign and not from
+inspection. Solving at $\Omega_{\rm de}=1-\Omega_m$ gives Eq.~\eqref{eq:T3}. The residual
+$3\Omega_m^2$ is exactly the failed cancellation: it vanishes as $\Omega_m\to0$, which is why
+$w_{\min}\to-1$ and Corollary~\ref{cor:norip} holds.
+
+\section{Machine verification}\label{app:sympy}
+The accompanying deposit runs 84 checks under SymPy 1.14, each an assertion, so that a
+rerun is pass/fail rather than an inspection. Covered: Lemma~\ref{lem:T1} in the flat case and for
+arbitrary $k_s$, under both temperature prescriptions; Theorem~\ref{thm:T2} for arbitrary $k_s$,
+including the equality of the $\varepsilon$ and $\varepsilon'$ coefficients across prescriptions;
+Corollary~\ref{cor:crossing}, in both prescriptions;
+Theorem~\ref{thm:T4} including the sign on $\weff\in(-1/9,1/3)$ and the marginality of the
+endpoint; Theorem~\ref{thm:T3} in the flat case, for arbitrary $k_s$ in the $f_i$ form, and with
+radiation added to the bulk sector, together with the sign of $\partial/\partial\wde$ that fixes
+the \emph{direction} of the inequality; Theorem~\ref{thm:T3HK} including the sign of the leading coefficient, the exclusion of the upper
+root by $T_{\rm HK}>0$, and strict tightening on a $99$-point grid in $\Omega_m$; the closed form
+of the equilibrium rate and the exact integration of the saturating ODE underlying
+Theorem~\ref{thm:T5}; the robust tier of Proposition~\ref{prop:T6}; the normalization and sign of
+the driven-sector bound, Eq.~\eqref{eq:driven}; and the exact cancellation of cross
+terms in Lemma~\ref{lem:gamma}. Every displayed intermediate step of
+Appendix~\ref{app:proofs} is checked as well, so the derivation a reader can follow by hand is
+verified rather than merely accompanied by a script.
+
+Curvature is handled by eliminating $\rA$ in favor of the total density through the Friedmann
+constraint, $\rA^2=3/8\pi G\rho$, which imposes the constraint for arbitrary $k_s$ without
+introducing $k_s$ as a symbol.
+
+The classification of Sec.~\ref{sec:presc} is also checked, in the two directions that are not
+definitional: that the rate bound genuinely differs between prescriptions, and that the robust
+tier does not. Assumption~\ref{ass:dbound} is a cited premise and is not derived here; it is the
+only ingredient of Theorem~\ref{thm:T5} that the deposit does not establish.
+\section*{Acknowledgements}
+The author used Anthropic's Claude to assist with the derivations, the verification code, the
+figures, and the text; the author verified all results and takes full responsibility for the
+content. The results are additionally checked by the machine-executed assertion suite of
+Appendix~\ref{app:sympy}, whose coverage is enumerated there.
+
+\section*{Funding and competing interests}
+This research received no specific grant from any funding agency in the public, commercial or
+not-for-profit sectors. The author declares no competing interests.
+
+\section*{Data availability}
+All data used here are public. The DESI~DR2 $w_0w_a$CDM chains were obtained from the DESI
+release at\\ \url{https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base_w_wa/};
+the deposit vendors the $(\text{weight},w_0,w_a,\Omega_m)$ columns of all four chains per dataset,
+together with the SHA256 of each source file and a comparison of the resulting weighted means
+against the official \texttt{.margestats} files.
+
+The verification suite, the margin analysis and the vendored chain extracts
+are archived at \cite{deposit} and developed at
+\url{https://github.com/spsingularity/gsl-class-inequality}. The
+pre-registration --- the kill condition of Eq.~\eqref{eq:T3}, the decision statistic
+$d_{\rm kill}$, and the code evaluating both --- is fixed by the tagged release
+\texttt{preregistration-v2} in that repository. That tag predates DESI~DR3; it does not predate
+DR2, and the DR2 analysis of Sec.~\ref{sec:data} is accordingly a check on public data rather than
+a registered test. (It supersedes \texttt{preregistration-v1}, whose supporting figures predated
+three corrections to the data handling; the registered condition is identical in both.)
+
+\bibliographystyle{apsrev4-2}
+\bibliography{refs}
+
+\end{document}
